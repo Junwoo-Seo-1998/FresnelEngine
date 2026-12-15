@@ -11,7 +11,10 @@ Author: Junwoo Seo, junwoo.seo, 0055213
 Creation date: Sep 10 2022
 End Header --------------------------------------------------------*/
 #include"Application.h"
-#include "glad.h"
+#include "Core/Graphics/GL.h"
+#ifdef __EMSCRIPTEN__
+#include <emscripten/emscripten.h>
+#endif
 #include "Core/Scene/SceneManager.h"
 #include "Event/ApplicationEvents/ApplicationEvents.h"
 #include "ImGui/ImGuiRenderer.h"
@@ -73,28 +76,38 @@ bool Application::Init()
 	return true;
 }
 
+void Application::UpdateFrame()
+{
+	glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+	m_ImGuiRenderer->GuiBegin();
+	m_SceneManager->GetCurrentScene()->Update();
+	m_SceneManager->GetCurrentScene()->LateUpdate();
+	for (auto layer : m_LayerManager->GetLayers())
+	{
+		layer->OnUpdate();
+	}
+	for (auto layer : m_LayerManager->GetOverLays())
+	{
+		layer->OnUpdate();
+	}
+	m_ImGuiRenderer->GuiEnd();
+	m_LayerManager->ClearDeleteQueue();
+	m_Window->Update();
+}
+
 void Application::Update()
 {
 	m_ImGuiRenderer->OnStart(m_Window->GetWindowHandle());
+#ifdef __EMSCRIPTEN__
+	emscripten_set_main_loop_arg(
+		[](void* arg) { static_cast<Application*>(arg)->UpdateFrame(); },
+		this, 0, true);
+#else
 	while (!m_Window->ShouldClose())
 	{
-		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-		m_ImGuiRenderer->GuiBegin();
-		m_SceneManager->GetCurrentScene()->Update();
-		m_SceneManager->GetCurrentScene()->LateUpdate();
-		for (auto layer : m_LayerManager->GetLayers())
-		{
-			layer->OnUpdate();
-		}
-		for (auto layer:m_LayerManager->GetOverLays())
-		{
-			layer->OnUpdate();
-		}
-		m_ImGuiRenderer->GuiEnd();
-		m_LayerManager->ClearDeleteQueue();
-		m_Window->Update();
+		UpdateFrame();
 	}
-	
+#endif
 }
 
 void Application::Close()

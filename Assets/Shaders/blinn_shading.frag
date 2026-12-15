@@ -34,6 +34,16 @@ uniform sampler2D SpecularTexture;
 //6 sides left right front back bottom top 
 uniform sampler2D skybox[6];
 
+vec4 SampleSkybox(int idx, vec2 uv)
+{
+    if (idx == 0) return texture(skybox[0], uv);
+    if (idx == 1) return texture(skybox[1], uv);
+    if (idx == 2) return texture(skybox[2], uv);
+    if (idx == 3) return texture(skybox[3], uv);
+    if (idx == 4) return texture(skybox[4], uv);
+    return texture(skybox[5], uv);
+}
+
 uniform bool useTexture;
 uniform BoundingBoxData BoundingBox;
 
@@ -122,7 +132,7 @@ void main()
         vec3 ReflectionVector=ComputeReflection(NormalVector, ViewVector);
         int textureIndex=0;
         vec2 uv=ComputeSkyBoxMapUV(ReflectionVector,textureIndex);
-        TotalColor=mix(vec3(texture(skybox[textureIndex], uv)), TotalColor,0.01);
+        TotalColor=mix(vec3(SampleSkybox(textureIndex, uv)), TotalColor,0.01);
     }
 
     if(showRefract&&!showReflect)
@@ -133,11 +143,11 @@ void main()
         int textureIndex=0;
 
         vec2 uv=ComputeSkyBoxMapUV(RefractionVectorR,textureIndex);
-        float refractionR=texture(skybox[textureIndex], uv).r;
+        float refractionR=SampleSkybox(textureIndex, uv).r;
         uv=ComputeSkyBoxMapUV(RefractionVectorG,textureIndex);
-        float refractionG=texture(skybox[textureIndex], uv).g;
+        float refractionG=SampleSkybox(textureIndex, uv).g;
         uv=ComputeSkyBoxMapUV(RefractionVectorB,textureIndex);
-        float refractionB=texture(skybox[textureIndex], uv).b;
+        float refractionB=SampleSkybox(textureIndex, uv).b;
 
          vec3 refractionRGB=vec3(refractionR, refractionG, refractionB);
         TotalColor=mix(refractionRGB, TotalColor,0.01);
@@ -149,18 +159,18 @@ void main()
         vec3 ReflectionVector=ComputeReflection(NormalVector, ViewVector);
         vec2 uv=ComputeSkyBoxMapUV(ReflectionVector,textureIndex);
 
-        vec3 reflectionRGB=texture(skybox[textureIndex], uv).rgb;
+        vec3 reflectionRGB=SampleSkybox(textureIndex, uv).rgb;
 
         vec3 RefractionVectorR=ComputeRefraction(NormalVector, ViewVector, 1.0, Nt-RGBRatio);
         vec3 RefractionVectorG=ComputeRefraction(NormalVector, ViewVector, 1.0, Nt);
         vec3 RefractionVectorB=ComputeRefraction(NormalVector, ViewVector, 1.0, Nt+RGBRatio);
 
         uv=ComputeSkyBoxMapUV(RefractionVectorR,textureIndex);
-        float refractionR=texture(skybox[textureIndex], uv).r;
+        float refractionR=SampleSkybox(textureIndex, uv).r;
         uv=ComputeSkyBoxMapUV(RefractionVectorG,textureIndex);
-        float refractionG=texture(skybox[textureIndex], uv).g;
+        float refractionG=SampleSkybox(textureIndex, uv).g;
         uv=ComputeSkyBoxMapUV(RefractionVectorB,textureIndex);
-        float refractionB=texture(skybox[textureIndex], uv).b;
+        float refractionB=SampleSkybox(textureIndex, uv).b;
 
         vec3 refractionRGB=vec3(refractionR, refractionG, refractionB);
         

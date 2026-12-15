@@ -11,6 +11,9 @@ Author: Junwoo Seo, junwoo.seo, 0055213
 Creation date: Sep 05 2022
 End Header --------------------------------------------------------*/
 #include "MeshGenerator.h"
+#include <algorithm>
+#include <cmath>
+#include <limits>
 #include <unordered_map>
 #include <glm/ext/scalar_constants.hpp>
 #include "Math.h"

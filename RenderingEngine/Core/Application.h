@@ -11,6 +11,7 @@ Project: junwoo.seo_cs300_1
 Author: Junwoo Seo, junwoo.seo, 0055213
 Creation date: Sep 10 2022
 End Header --------------------------------------------------------*/
+#include <tuple>
 #include"Core/Window/Window.h"
 
 class LayerManager;
@@ -32,6 +33,7 @@ public:
 	bool Init();
 	virtual void UserDefinedInit()=0;
 	void Update();
+	void UpdateFrame();
 
 	void Close();
 

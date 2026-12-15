@@ -13,7 +13,7 @@ Creation date: Sep 10 2022
 End Header --------------------------------------------------------*/
 #include<glm/glm.hpp>
 #include<string>
-#include<glad.h>
+#include "Core/Graphics/GL.h"
 #include <memory>
 
 #include "FrameBuffer.h"

@@ -53,7 +53,7 @@ glm::mat4 Math::BuildCameraMatrixWithDirection(const glm::vec3& cam_position, co
 	const glm::vec3& world_up)
 {
 	if (lookAt == world_up)
-		throw "shouldn't be same!";
+		return glm::mat4(1.0f);
 	glm::vec3 cam_foward = -lookAt;
 	glm::vec3 cam_right = glm::normalize(glm::cross(-cam_foward, world_up));
 	glm::vec3 cam_up = glm::normalize(glm::cross(cam_right, -cam_foward));

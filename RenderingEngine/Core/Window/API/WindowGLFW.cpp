@@ -12,7 +12,11 @@ Creation date: Sep 05 2022
 End Header --------------------------------------------------------*/
 #include "WindowGLFW.h"
 #include "GLFW/glfw3.h"
-#include "glad.h"
+#include "Core/Graphics/GL.h"
+#ifdef __EMSCRIPTEN__
+#include <emscripten/emscripten.h>
+#include <emscripten/html5.h>
+#endif
 #include <iostream>
 
 #include "Core/Event/ApplicationEvents/ApplicationEvents.h"
@@ -22,7 +26,18 @@ bool WindowGLFW::Init()
 {
 	if (glfwInit() != GLFW_TRUE)
 		return false;
+#ifdef __EMSCRIPTEN__
+	glfwWindowHint(GLFW_CLIENT_API, GLFW_OPENGL_ES_API);
+	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
+	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 0);
+	double css_w = 1280.0, css_h = 720.0;
+	emscripten_get_element_css_size("#canvas", &css_w, &css_h);
+	int init_w = css_w > 0 ? static_cast<int>(css_w) : 1280;
+	int init_h = css_h > 0 ? static_cast<int>(css_h) : 720;
+	m_Window = glfwCreateWindow(init_w, init_h, "FresnelEngine - Web Demo", nullptr, nullptr);
+#else
 	m_Window = glfwCreateWindow(800, 800, "CS300! - junwoo.seo", nullptr, nullptr);
+#endif
 	if (m_Window == NULL)
 	{
 		glfwTerminate();
@@ -30,7 +45,9 @@ bool WindowGLFW::Init()
 	}
 	m_WindowData.window = m_Window;
 	glfwMakeContextCurrent(m_Window);
+#ifndef __EMSCRIPTEN__
 	gladLoadGL();
+#endif
 	std::cout << "Vendor: " << glGetString(GL_VENDOR) << std::endl;
 	std::cout << "Renderer: " << glGetString(GL_RENDERER) << std::endl;
 	std::cout << "Version: " << glGetString(GL_VERSION) << std::endl;
@@ -71,6 +88,19 @@ bool WindowGLFW::Init()
 			WindowResizeEvent event(width, height);
 			data.eventCallback(event);
 		});
+#ifdef __EMSCRIPTEN__
+	emscripten_set_resize_callback(EMSCRIPTEN_EVENT_TARGET_WINDOW, m_Window, EM_FALSE,
+		[](int /*eventType*/, const EmscriptenUiEvent* /*uiEvent*/, void* userData) -> EM_BOOL
+		{
+			double w = 0.0, h = 0.0;
+			emscripten_get_element_css_size("#canvas", &w, &h);
+			if (w > 0 && h > 0)
+			{
+				glfwSetWindowSize(static_cast<GLFWwindow*>(userData), static_cast<int>(w), static_cast<int>(h));
+			}
+			return EM_TRUE;
+		});
+#endif
 	return true;
 }
 

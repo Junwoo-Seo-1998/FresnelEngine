@@ -1,4 +1,5 @@
-#version 460 core
+#version 300 es
+precision highp float;
 /* Start Header -------------------------------------------------------
 Copyright (C) 2022 DigiPen Institute of Technology.
 Reproduction or disclosure of this file or its contents without the prior written
@@ -66,22 +67,22 @@ struct BoundingBoxData
 
 vec3 ComputeReflection(vec3 normalVector, vec3 lightVector)
 {
-    return 2*(dot(normalVector,lightVector))*normalVector-lightVector;
+    return 2.0*(dot(normalVector,lightVector))*normalVector-lightVector;
 }
 
 vec3 ComputeRefraction(vec3 normalVector, vec3 viewVector, float Ni, float Nt)
 {
     float K=Ni/Nt;
     float NdotV=dot(normalVector, viewVector);
-    vec3 T=(K*NdotV-sqrt(1-K*K*(1-NdotV*NdotV)))*normalVector-K*viewVector;
+    vec3 T=(K*NdotV-sqrt(max(1.0-K*K*(1.0-NdotV*NdotV), 0.0)))*normalVector-K*viewVector;
     return T;
 }
 
 float ComputeFresnel(vec3 normalVector, vec3 viewVector, float Ni, float Nt, float power)
 {
     float K=Ni/Nt;
-    float f=pow(1.0-K, 2)/pow(1.0+K, 2);
-    return f+(1-f)*pow(1-dot(normalVector,viewVector),power);
+    float f=pow(1.0-K, 2.0)/pow(1.0+K, 2.0);
+    return f+(1.0-f)*pow(max(1.0-dot(normalVector,viewVector), 0.0),power);
 }
 
 vec3 ComputeHalfVector(vec3 viewVector, vec3 lightVector)
@@ -91,7 +92,7 @@ vec3 ComputeHalfVector(vec3 viewVector, vec3 lightVector)
 
 float ComputeAttenuation(in AttenuationData attenuation, float lightDistance)
 {
-    return min(1.f/(attenuation.c1+attenuation.c2*lightDistance+attenuation.c3*pow(lightDistance,2)),1.f);
+    return min(1.f/(attenuation.c1+attenuation.c2*lightDistance+attenuation.c3*pow(lightDistance,2.0)),1.f);
 }
 
 float ComputeSpotLightEffect(in LightData light, vec3 lightVector)
@@ -113,7 +114,7 @@ float ComputeSpotLightEffect(in LightData light, vec3 lightVector)
 vec3 ComputeFog(in FogData fog,vec3 color, float viewDistance)
 {
     float s=max(fog.Far-viewDistance,0.0001f)/max(fog.Far-fog.Near,0.0000001f);
-    return s*color+(1-s)*fog.Color;
+    return s*color+(1.0-s)*fog.Color;
 }
 
 vec3 ComputePointLight(in LightData light, in AttenuationData attenuation, in MaterialData material, vec3 fragPos, vec3 normalVector, vec3 viewVector)

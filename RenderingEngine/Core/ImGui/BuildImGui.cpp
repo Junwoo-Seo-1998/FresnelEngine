@@ -10,7 +10,11 @@ Project: junwoo.seo_cs300_1
 Author: Junwoo Seo, junwoo.seo, 0055213
 Creation date: Sep 05 2022
 End Header --------------------------------------------------------*/
+#ifdef __EMSCRIPTEN__
+#define IMGUI_IMPL_OPENGL_ES3
+#else
 #define IMGUI_IMPL_OPENGL_LOADER_GLAD
 #include "glad.h"
+#endif
 #include "backends/imgui_impl_glfw.cpp"
 #include "backends/imgui_impl_opengl3.cpp"

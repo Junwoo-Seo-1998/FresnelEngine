@@ -1,5 +1,5 @@
 #include "TextureData.h"
-#include "glad.h"
+#include "Core/Graphics/GL.h"
 
 unsigned TextureChannelData::TextureChannelTypeToOpenGLInnerType() const
 {

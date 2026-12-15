@@ -12,7 +12,7 @@ Creation date: Sep 10 2022
 End Header --------------------------------------------------------*/
 #include "FrameBuffer.h"
 
-#include "glad.h"
+#include "Core/Graphics/GL.h"
 #include <string>
 #include <iostream>
 
@@ -104,12 +104,13 @@ void FrameBuffer::BuildFrameBuffer()
 	if (m_FrameBufferID != 0)
 	{
 		//remove previous data
-		glDeleteFramebuffers(GL_FRAMEBUFFER, &m_FrameBufferID);
+		glDeleteFramebuffers(1, &m_FrameBufferID);
 		m_ColorTextures.clear();
 		m_DepthTexture.reset();
 	}
 
-	glCreateFramebuffers(1, &m_FrameBufferID);
+	glGenFramebuffers(1, &m_FrameBufferID);
+	glBindFramebuffer(GL_FRAMEBUFFER, m_FrameBufferID);
 
 	if (m_ColorFormats.empty() == false)
 	{
@@ -133,16 +134,17 @@ void FrameBuffer::BuildFrameBuffer()
 				m_ColorTextures[i] = Texture::CreateTexture({ width,height,nullptr,TextureChannel::RGBA });
 				break;
 			}
+			default:
+				break;
 			}
 			unsigned textureID = m_ColorTextures[i]->GetTextureID();
-			glNamedFramebufferTexture(m_FrameBufferID, GL_COLOR_ATTACHMENT0 + i, textureID, 0);
+			glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0 + i, GL_TEXTURE_2D, textureID, 0);
 		}
 	}
 
 	//make depth
 	if (m_DepthFormat != FrameBufferFormat::None)
 	{
-
 		const int width = static_cast<int>(m_DescribedFrameBuffer.Width);
 		const int height = static_cast<int>(m_DescribedFrameBuffer.Height);
 
@@ -153,29 +155,30 @@ void FrameBuffer::BuildFrameBuffer()
 			m_DepthTexture = Texture::CreateTexture({ width,height,nullptr, TextureChannel::Depth });
 			break;
 		}
+		default:
+			break;
 		}
 		unsigned textureID = m_DepthTexture->GetTextureID();
-		glNamedFramebufferTexture(m_FrameBufferID, GL_DEPTH_STENCIL_ATTACHMENT, textureID, 0);
+		glFramebufferTexture2D(GL_FRAMEBUFFER, GL_DEPTH_STENCIL_ATTACHMENT, GL_TEXTURE_2D, textureID, 0);
 	}
-
 
 	if (m_ColorFormats.size() > 1)
 	{
 		const unsigned int size = static_cast<unsigned int>(m_ColorFormats.size());
 
-		//ENGINE_ASSERT(size <= 4, "Framebuffer max color attachment size is 4");
-
 		GLenum buffers[4] = { GL_COLOR_ATTACHMENT0,GL_COLOR_ATTACHMENT1,GL_COLOR_ATTACHMENT2,GL_COLOR_ATTACHMENT3 };
-		glNamedFramebufferDrawBuffers(m_FrameBufferID, size, buffers);
+		glDrawBuffers(size, buffers);
 	}
 	else if (m_ColorFormats.empty())//means only depth
 	{
-		glNamedFramebufferDrawBuffer(m_FrameBufferID, GL_NONE);
-		glNamedFramebufferReadBuffer(m_FrameBufferID, GL_NONE);
+		GLenum none = GL_NONE;
+		glDrawBuffers(1, &none);
+		glReadBuffer(GL_NONE);
 	}
 
-	if (glCheckNamedFramebufferStatus(m_FrameBufferID, GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE)
+	if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE)
 	{
-		//EngineLog::Critical("Couldn't make FrameBuffer!");
+		std::cout << "ERROR::FRAMEBUFFER:: Framebuffer is not complete!" << std::endl;
 	}
+	glBindFramebuffer(GL_FRAMEBUFFER, 0);
 }

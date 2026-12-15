@@ -29,7 +29,6 @@ uniform AttenuationData Attenuation;
 uniform vec3 CameraPosition;
 uniform MaterialData Material;
 uniform FogData Fog;
-out vec4 FragColor;
 
 uniform sampler2D DiffuseTexture;
 uniform sampler2D SpecularTexture;

@@ -36,28 +36,3 @@ private:
 	//for easy adding components
 	Scene* m_Scene = nullptr;
 };
-
-template <typename Comp_type, typename ... Args>
-Comp_type& Entity::AddComponent(Args&&... args)
-{
-	Comp_type& comp = m_Scene->m_Registry.emplace<Comp_type>(m_EntityHandle, std::forward<Args>(args)...);
-	return comp;
-}
-
-template <typename Comp_type>
-bool Entity::HasComponent()
-{
-	return m_Scene->m_Registry.any_of<Comp_type>(m_EntityHandle);
-}
-
-template <typename Comp_type>
-Comp_type& Entity::GetComponent()
-{
-	return m_Scene->m_Registry.get<Comp_type>(m_EntityHandle);
-}
-
-template <typename Comp_type>
-void Entity::RemoveComponent()
-{
-	m_Scene->m_Registry.remove<Comp_type>(m_EntityHandle);
-}

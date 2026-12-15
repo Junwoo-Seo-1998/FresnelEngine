@@ -11,6 +11,8 @@ Author: Junwoo Seo, junwoo.seo, 0055213
 Creation date: Sep 05 2022
 End Header --------------------------------------------------------*/
 #include "ObjParser.h"
+#include <algorithm>
+#include <limits>
 #include <string>
 #include <fstream>
 #include <sstream>

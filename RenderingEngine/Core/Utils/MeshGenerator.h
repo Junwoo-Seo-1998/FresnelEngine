@@ -13,6 +13,7 @@ Creation date: Sep 05 2022
 End Header --------------------------------------------------------*/
 #include "Core/Data/Mesh.h"
 #include <memory>
+#include <tuple>
 
 class MeshGenerator
 {

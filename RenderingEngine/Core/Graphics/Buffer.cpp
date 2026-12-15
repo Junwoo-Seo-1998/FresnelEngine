@@ -119,8 +119,7 @@ void VertexBuffer::Unbind() const
 
 void VertexBuffer::CreateBuffer(const void* data, unsigned size)
 {
-
-	glCreateBuffers(1, &m_Buffer);
+	glGenBuffers(1, &m_Buffer);
 	glBindBuffer(GL_ARRAY_BUFFER, m_Buffer);
 	glBufferData(GL_ARRAY_BUFFER, size, data, GL_STATIC_DRAW);
 }

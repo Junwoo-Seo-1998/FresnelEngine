@@ -11,7 +11,7 @@ Project: junwoo.seo_cs300_1
 Author: Junwoo Seo, junwoo.seo, 0055213
 Creation date: Sep 10 2022
 End Header --------------------------------------------------------*/
-#include<glad.h>
+#include "Core/Graphics/GL.h"
 #include"Core/Graphics/Buffer.h"
 
 class VertexArray

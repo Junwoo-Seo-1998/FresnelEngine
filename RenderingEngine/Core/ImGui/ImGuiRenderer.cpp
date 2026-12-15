@@ -28,7 +28,11 @@ void ImGuiRenderer::OnStart(void* window)
 	ImGuiIO& io = ImGui::GetIO(); (void)io;
 	io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;       // Enable Keyboard Controls
 	io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;           // Enable Docking
+#ifndef __EMSCRIPTEN__
 	io.ConfigFlags |= ImGuiConfigFlags_ViewportsEnable;         // Enable Multi-Viewport / Platform Windows
+#else
+	io.IniFilename = nullptr;
+#endif
 
 
 	// Setup Dear ImGui style
@@ -43,7 +47,11 @@ void ImGuiRenderer::OnStart(void* window)
 
 	// Setup Platform/Renderer bindings
 	ImGui_ImplGlfw_InitForOpenGL(static_cast<GLFWwindow*>(window), true);
+#ifdef __EMSCRIPTEN__
+	ImGui_ImplOpenGL3_Init("#version 300 es");
+#else
 	ImGui_ImplOpenGL3_Init("#version 460");
+#endif
 }
 
 void ImGuiRenderer::GuiBegin()

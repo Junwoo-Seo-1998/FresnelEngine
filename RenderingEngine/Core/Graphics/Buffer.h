@@ -12,7 +12,7 @@ Author: Junwoo Seo, junwoo.seo, 0055213
 Creation date: Sep 10 2022
 End Header --------------------------------------------------------*/
 #include<vector>
-#include<glad.h>
+#include "Core/Graphics/GL.h"
 
 enum DataType
 {

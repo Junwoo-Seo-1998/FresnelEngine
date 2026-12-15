@@ -857,7 +857,7 @@ void Scenario_2::OnDisable()
 void Scenario_2::OnDestroy()
 {
 	Application::Get().GetLayerManager()->PopOverlay(overlay);
-	glBindBuffer(GL_VERTEX_ARRAY, 0);
+	glBindBuffer(GL_ARRAY_BUFFER, 0);
 	glBindVertexArray(0);
 
 }

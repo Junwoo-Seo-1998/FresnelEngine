@@ -31,7 +31,6 @@ Shader::Shader(const std::string& vertex_src, const std::string& fragment_src)
 	if (!success) {
 		glGetProgramInfoLog(m_ShaderProgram, 512, NULL, infoLog);
 		std::cout << "ERROR::SHADER::PROGRAM::LINK_FAILED\n" << infoLog << std::endl;
-		assert(true, "ERROR::SHADER::PROGRAM::LINK_FAILED\n");
 	}
 
 
@@ -57,7 +56,6 @@ Shader::Shader(const std::string& common, const std::string& vertex_src,
 	if (!success) {
 		glGetProgramInfoLog(m_ShaderProgram, 512, NULL, infoLog);
 		std::cout << "ERROR::SHADER::PROGRAM::LINK_FAILED\n" << infoLog << std::endl;
-		assert(true, "ERROR::SHADER::PROGRAM::LINK_FAILED\n");
 	}
 
 	glDeleteShader(vert);
@@ -167,7 +165,6 @@ void Shader::Reload()
 	if (!success) {
 		glGetProgramInfoLog(m_ShaderProgram, 512, NULL, infoLog);
 		std::cout << "ERROR::SHADER::PROGRAM::LINK_FAILED\n" << infoLog << std::endl;
-		assert(true, "ERROR::SHADER::PROGRAM::LINK_FAILED\n");
 	}
 
 	glDeleteShader(vert);
@@ -205,7 +202,6 @@ GLuint Shader::CompileShader(const std::string& src, ShaderFlag flags)
 	{
 		glGetShaderInfoLog(shader, 512, NULL, infoLog);
 		std::cout << "ERROR::SHADER::VERTEX::COMPILATION_FAILED\n" << infoLog << std::endl;
-		assert(true, "ERROR::SHADER::VERTEX::COMPILATION_FAILED\n");
 	}
 	return shader;
 }
@@ -237,7 +233,6 @@ GLuint Shader::CompileShader(const std::string& common, const std::string& src, 
 	{
 		glGetShaderInfoLog(shader, 512, NULL, infoLog);
 		std::cout << "ERROR::SHADER::VERTEX::COMPILATION_FAILED\n" << infoLog << std::endl;
-		assert(true, "ERROR::SHADER::VERTEX::COMPILATION_FAILED\n");
 	}
 	return shader;
 }

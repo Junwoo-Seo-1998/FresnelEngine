@@ -14,7 +14,7 @@ End Header --------------------------------------------------------*/
 #include<glm/glm.hpp>
 #include<vector>
 #include"Core/Data/Vertex.h"
-#include<glad.h>
+#include "Core/Graphics/GL.h"
 #include <Core/Graphics/Buffer.h>
 #include <memory>
 #include "Core/Data/UV.h"
