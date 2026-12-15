@@ -16,12 +16,10 @@ layout (location = 1) in vec3 aNormal;
 layout (location = 2) in vec2 UV;
 
 
-out VS_OUT{ 
-	vec3 Entity;
-	vec3 FragPos;
-	vec3 NormalVector;
-	vec2 UV;
-} vs_out; 
+out vec3 v_Entity;
+out vec3 v_FragPos;
+out vec3 v_NormalVector;
+out vec2 v_UV;
 
 uniform MatrixData Matrix;
 
@@ -30,8 +28,8 @@ void main()
 	gl_Position = Matrix.Projection*Matrix.View*Matrix.Model*vec4(aPos.x, aPos.y, aPos.z, 1.0);
 
 	//
-	vs_out.FragPos = vec3(Matrix.Model*vec4(aPos,1.0));
-	vs_out.NormalVector=mat3(Matrix.Normal) * aNormal;
-	vs_out.Entity=aPos;
-	vs_out.UV=UV;
+	v_FragPos = vec3(Matrix.Model*vec4(aPos,1.0));
+	v_NormalVector=mat3(Matrix.Normal) * aNormal;
+	v_Entity=aPos;
+	v_UV=UV;
 }

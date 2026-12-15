@@ -41,6 +41,11 @@ FrameBuffer::~FrameBuffer()
 }
 void FrameBuffer::Bind() const
 {
+	for (unsigned int i = 0; i < 6; ++i)
+	{
+		glActiveTexture(GL_TEXTURE0 + i);
+		glBindTexture(GL_TEXTURE_2D, 0);
+	}
 	glBindFramebuffer(GL_FRAMEBUFFER, m_FrameBufferID);
 }
 

@@ -7,11 +7,11 @@ uniform sampler2D skybox[6];
 vec4 SampleSkybox(int idx, vec2 uv)
 {
     if (idx == 0) return texture(skybox[0], uv);
-    if (idx == 1) return texture(skybox[1], uv);
-    if (idx == 2) return texture(skybox[2], uv);
-    if (idx == 3) return texture(skybox[3], uv);
-    if (idx == 4) return texture(skybox[4], uv);
-    return texture(skybox[5], uv);
+    else if (idx == 1) return texture(skybox[1], uv);
+    else if (idx == 2) return texture(skybox[2], uv);
+    else if (idx == 3) return texture(skybox[3], uv);
+    else if (idx == 4) return texture(skybox[4], uv);
+    else return texture(skybox[5], uv);
 }
 
 void main()

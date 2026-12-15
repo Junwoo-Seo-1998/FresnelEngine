@@ -11,13 +11,11 @@ Author: Junwoo Seo, junwoo.seo, 0055213
 Creation date: Sep 05 2022
 End Header --------------------------------------------------------*/
 
-in VS_OUT{ 
-    vec3 outColor; 
-} fs_in; 
+in vec3 v_OutColor;
 
 out vec4 FragColor;
 
 void main()
 {
-	FragColor = vec4(fs_in.outColor,1.0);
+	FragColor = vec4(v_OutColor,1.0);
 } 

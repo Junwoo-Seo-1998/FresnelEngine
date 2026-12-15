@@ -293,8 +293,8 @@ void Scenario_1::DrawEnv(const glm::mat4& worldToCam)
 
 	current_shader->SetInt("UVType", current_uv_method);
 
-	current_shader->SetTexture("DiffuseTexture", AssetManager::GetTexture("diff"), 0);
-	current_shader->SetTexture("SpecularTexture", AssetManager::GetTexture("spec"), 1);
+	current_shader->SetTexture("DiffuseTexture", AssetManager::GetTexture("diff"), 6);
+	current_shader->SetTexture("SpecularTexture", AssetManager::GetTexture("spec"), 7);
 
 	current_shader->SetFloat3("globalAmbient", Global_Ambient_Color);
 	current_shader->SetFloat("Attenuation.c1", c1);
@@ -567,8 +567,8 @@ void Scenario_1::Update()
 
 	current_shader->SetInt("UVType", current_uv_method);
 
-	current_shader->SetTexture("DiffuseTexture", AssetManager::GetTexture("diff"), 0);
-	current_shader->SetTexture("SpecularTexture", AssetManager::GetTexture("spec"), 1);
+	current_shader->SetTexture("DiffuseTexture", AssetManager::GetTexture("diff"), 6);
+	current_shader->SetTexture("SpecularTexture", AssetManager::GetTexture("spec"), 7);
 
 	current_shader->SetFloat3("globalAmbient", Global_Ambient_Color);
 	current_shader->SetFloat("Attenuation.c1", c1);
@@ -648,8 +648,8 @@ void Scenario_1::Update()
 		{
 			current_shader->SetInt("showReflect", 0);
 			current_shader->SetInt("showRefract", 0);
-			current_shader->SetTexture("DiffuseTexture", AssetManager::GetTexture("diff"), 0);
-			current_shader->SetTexture("SpecularTexture", AssetManager::GetTexture("spec"), 1);
+			current_shader->SetTexture("DiffuseTexture", AssetManager::GetTexture("diff"), 6);
+			current_shader->SetTexture("SpecularTexture", AssetManager::GetTexture("spec"), 7);
 		}
 
 		auto MeshesWithMaterial = GetRegistry().view<TransformComponent, VertexNormalMeshRendererComponent, MaterialComponent>();

@@ -17,6 +17,7 @@ End Header --------------------------------------------------------*/
 VertexArray::VertexArray()
 	:m_VertexArray(0)
 {
+	CreateVertexArray();
 }
 
 VertexArray::~VertexArray()
@@ -30,6 +31,20 @@ void VertexArray::AttachBuffer(const VertexBuffer& buffer, bool ManualVAO)
 	if(!ManualVAO)
 		Bind();
 	const DescribedData& data_descriptions = buffer.GetDescribedData();
+	bool resets_primary_attribs = false;
+	for (const auto& description : data_descriptions)
+	{
+		if (description.m_LayoutLocation == 0)
+		{
+			resets_primary_attribs = true;
+			break;
+		}
+	}
+	if (resets_primary_attribs)
+	{
+		glDisableVertexAttribArray(1);
+		glDisableVertexAttribArray(2);
+	}
 	buffer.Bind();
 	for (const auto& description : data_descriptions)
 	{

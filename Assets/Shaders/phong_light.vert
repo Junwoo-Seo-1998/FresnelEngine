@@ -15,9 +15,7 @@ layout (location = 0) in vec3 aPos;
 layout (location = 1) in vec3 aNormal;
 layout (location = 2) in vec2 aUV;
 
-out VS_OUT{ 
-    vec3 outColor; 
-} vs_out; 
+out vec3 v_OutColor;
 
 uniform MatrixData Matrix;
 uniform LightData Light[MAX_LIGHTS];
@@ -114,5 +112,5 @@ void main()
     }
     TotalColor=ComputeFog(Fog, TotalColor, ViewDistance);
 
-	vs_out.outColor=TotalColor+globalAmbient;
+	v_OutColor=TotalColor+globalAmbient;
 }

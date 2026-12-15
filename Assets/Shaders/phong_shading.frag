@@ -11,12 +11,10 @@ Author: Junwoo Seo, junwoo.seo, 0055213
 Creation date: Sep 05 2022
 End Header --------------------------------------------------------*/
 
-in VS_OUT{ 
-    vec3 Entity;
-	vec3 FragPos;
-	vec3 NormalVector;
-    vec2 UV;
-} fs_in; 
+in vec3 v_Entity;
+in vec3 v_FragPos;
+in vec3 v_NormalVector;
+in vec2 v_UV;
 
 
 uniform LightData Light[MAX_LIGHTS];
@@ -38,11 +36,11 @@ uniform sampler2D skybox[6];
 vec4 SampleSkybox(int idx, vec2 uv)
 {
     if (idx == 0) return texture(skybox[0], uv);
-    if (idx == 1) return texture(skybox[1], uv);
-    if (idx == 2) return texture(skybox[2], uv);
-    if (idx == 3) return texture(skybox[3], uv);
-    if (idx == 4) return texture(skybox[4], uv);
-    return texture(skybox[5], uv);
+    else if (idx == 1) return texture(skybox[1], uv);
+    else if (idx == 2) return texture(skybox[2], uv);
+    else if (idx == 3) return texture(skybox[3], uv);
+    else if (idx == 4) return texture(skybox[4], uv);
+    else return texture(skybox[5], uv);
 }
 
 
@@ -62,8 +60,8 @@ uniform float RGBRatio;
 
 void main()
 {
-    vec3 NormalVector=normalize(fs_in.NormalVector);
-    vec3 ViewVector=CameraPosition-fs_in.FragPos;
+    vec3 NormalVector=normalize(v_NormalVector);
+    vec3 ViewVector=CameraPosition-v_FragPos;
     float ViewDistance=length(ViewVector);
     ViewVector=ViewVector/ViewDistance;
 
@@ -74,7 +72,7 @@ void main()
     }
     else
     {
-        Entity=fs_in.Entity-BoundingBox.Center;
+        Entity=v_Entity-BoundingBox.Center;
     }
 
     float Min_x=BoundingBox.Min.x-BoundingBox.Center.x;
@@ -84,7 +82,7 @@ void main()
     vec2 UV;
     if(UseCPU)
     {
-        UV=fs_in.UV;
+        UV=v_UV;
     }
     else
     {
@@ -118,13 +116,13 @@ void main()
         switch (Light[i].LightType)
         {
             case 0:
-                TotalColor+=ComputePointLight(Light[i], Attenuation, mat, fs_in.FragPos, NormalVector, ViewVector);
+                TotalColor+=ComputePointLight(Light[i], Attenuation, mat, v_FragPos, NormalVector, ViewVector);
                 break;
             case 1:
-                TotalColor+=ComputeDirectionLight(Light[i], Attenuation, mat, fs_in.FragPos, NormalVector, ViewVector);
+                TotalColor+=ComputeDirectionLight(Light[i], Attenuation, mat, v_FragPos, NormalVector, ViewVector);
                 break;
             case 2:
-                TotalColor+=ComputeSpotLight(Light[i], Attenuation, mat, fs_in.FragPos, NormalVector, ViewVector);
+                TotalColor+=ComputeSpotLight(Light[i], Attenuation, mat, v_FragPos, NormalVector, ViewVector);
                 break;
         }
     }
