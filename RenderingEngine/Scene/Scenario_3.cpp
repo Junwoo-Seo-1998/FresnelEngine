@@ -705,6 +705,7 @@ void Scenario_3::LateUpdate()
 {
 	WebLayout::SetupControlWindow();
 	ImGui::Begin("Control");
+	ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x * 0.50f);
 	ImGui::SliderFloat3("cam position", &campos[0], -10.f, 10.f);
 	const char* items[] =
 	{
@@ -833,6 +834,7 @@ void Scenario_3::LateUpdate()
 	ImGui::RadioButton("Point", &TextureEntity, static_cast<int>(0)); ImGui::SameLine();
 	ImGui::RadioButton("Normal", &TextureEntity, static_cast<int>(1));
 
+	ImGui::PopItemWidth();
 	ImGui::End();
 
 	const ImVec2 size = WebLayout::SetupFrameBuffersWindow();

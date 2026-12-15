@@ -49,7 +49,7 @@ namespace WebLayout
 		const bool compact = IsCompactScreen();
 		if (compact)
 		{
-			const float w = std::min(disp.x - 16.f, 360.f);
+			const float w = std::min(disp.x - 16.f, 374.f);
 			const float h = std::max(260.f, disp.y * 0.52f);
 			ImGui::SetNextWindowPos(ImVec2(8.f, 76.f), ImGuiCond_FirstUseEver);
 			ImGui::SetNextWindowSize(ImVec2(w, h), ImGuiCond_FirstUseEver);
@@ -57,7 +57,7 @@ namespace WebLayout
 		}
 		else
 		{
-			const float w = 330.f;
+			const float w = 368.f;
 			const float h = std::min(std::max(300.f, disp.y - 24.f), 760.f);
 			ImGui::SetNextWindowPos(ImVec2(12.f, 12.f), ImGuiCond_FirstUseEver);
 			ImGui::SetNextWindowSize(ImVec2(w, h), ImGuiCond_FirstUseEver);
