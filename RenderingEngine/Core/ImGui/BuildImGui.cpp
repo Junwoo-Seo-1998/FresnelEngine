@@ -11,6 +11,7 @@ Author: Junwoo Seo, junwoo.seo, 0055213
 Creation date: Sep 05 2022
 End Header --------------------------------------------------------*/
 #ifdef __EMSCRIPTEN__
+#define GLFW_INCLUDE_ES3
 #define IMGUI_IMPL_OPENGL_ES3
 #else
 #define IMGUI_IMPL_OPENGL_LOADER_GLAD
