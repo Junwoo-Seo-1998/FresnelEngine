@@ -16,6 +16,18 @@ End Header --------------------------------------------------------*/
 #ifdef __EMSCRIPTEN__
 #include <emscripten/emscripten.h>
 #include <emscripten/html5.h>
+
+static EM_BOOL OnBrowserResize(int /*eventType*/, const EmscriptenUiEvent* /*uiEvent*/, void* userData)
+{
+	double w = 0.0;
+	double h = 0.0;
+	emscripten_get_element_css_size("#canvas", &w, &h);
+	if (w > 0 && h > 0)
+	{
+		glfwSetWindowSize(static_cast<GLFWwindow*>(userData), static_cast<int>(w), static_cast<int>(h));
+	}
+	return EM_TRUE;
+}
 #endif
 #include <iostream>
 
@@ -89,17 +101,7 @@ bool WindowGLFW::Init()
 			data.eventCallback(event);
 		});
 #ifdef __EMSCRIPTEN__
-	emscripten_set_resize_callback(EMSCRIPTEN_EVENT_TARGET_WINDOW, m_Window, EM_FALSE,
-		[](int /*eventType*/, const EmscriptenUiEvent* /*uiEvent*/, void* userData) -> EM_BOOL
-		{
-			double w = 0.0, h = 0.0;
-			emscripten_get_element_css_size("#canvas", &w, &h);
-			if (w > 0 && h > 0)
-			{
-				glfwSetWindowSize(static_cast<GLFWwindow*>(userData), static_cast<int>(w), static_cast<int>(h));
-			}
-			return EM_TRUE;
-		});
+	emscripten_set_resize_callback(EMSCRIPTEN_EVENT_TARGET_WINDOW, m_Window, EM_FALSE, OnBrowserResize);
 #endif
 	return true;
 }
