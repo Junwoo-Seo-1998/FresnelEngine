@@ -39,6 +39,10 @@ void ImGuiRenderer::OnStart(void* window)
 	ImGui::StyleColorsDark();
 
 	ImGuiStyle& style = ImGui::GetStyle();
+	style.WindowRounding = 6.0f;
+	style.FrameRounding = 4.0f;
+	style.GrabRounding = 4.0f;
+	style.Colors[ImGuiCol_WindowBg].w = 0.88f;
 	if (io.ConfigFlags & ImGuiConfigFlags_ViewportsEnable)
 	{
 		style.WindowRounding = 0.0f;
@@ -58,6 +62,14 @@ void ImGuiRenderer::GuiBegin()
 {
 	ImGui_ImplOpenGL3_NewFrame();
 	ImGui_ImplGlfw_NewFrame();
+#ifdef __EMSCRIPTEN__
+	ImGuiStyle& style = ImGui::GetStyle();
+	const bool compact = ImGui::GetIO().DisplaySize.x < 768.0f;
+	style.FramePadding = compact ? ImVec2(8.0f, 6.0f) : ImVec2(5.0f, 3.0f);
+	style.ItemSpacing = compact ? ImVec2(8.0f, 6.0f) : ImVec2(8.0f, 4.0f);
+	style.ScrollbarSize = compact ? 18.0f : 14.0f;
+	style.GrabMinSize = compact ? 18.0f : 10.0f;
+#endif
 	ImGui::NewFrame();
 }
 

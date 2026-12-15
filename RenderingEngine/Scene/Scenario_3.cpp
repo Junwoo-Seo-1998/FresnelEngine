@@ -15,6 +15,7 @@ End Header --------------------------------------------------------*/
 
 #include "imgui.h"
 #include "CommonOverlay/CommonOverlay.h"
+#include "CommonOverlay/LayoutHelper.h"
 #include "Core/Application.h"
 #include "Core/AssetManager.h"
 #include "Core/Component/LightComponent.h"
@@ -388,9 +389,8 @@ void Scenario_3::Update()
 	world_to_cam = Math::BuildCameraMatrix(campos, { 0,0,0 }, { 0,1,0 });
 	vertex_array->Bind();
 	auto [width, height] = Application::Get().GetWindowSize();
-	float AspectRatio = static_cast<float>(width) / static_cast<float>(height);
 	glViewport(0, 0, width, height);
-	perspective = Math::BuildPerspectiveProjectionMatrixFovy(glm::radians(45.f), AspectRatio, 0.1f, 1000.f);
+	perspective = WebLayout::BuildResponsivePerspective(width, height);
 	glDisable(GL_DEPTH_TEST);
 	auto skybox = AssetManager::GetShader("skybox_shader");
 	skybox->Use();
@@ -703,6 +703,7 @@ void Scenario_3::Update()
 
 void Scenario_3::LateUpdate()
 {
+	WebLayout::SetupControlWindow();
 	ImGui::Begin("Control");
 	ImGui::SliderFloat3("cam position", &campos[0], -10.f, 10.f);
 	const char* items[] =
@@ -834,8 +835,8 @@ void Scenario_3::LateUpdate()
 
 	ImGui::End();
 
+	const ImVec2 size = WebLayout::SetupFrameBuffersWindow();
 	ImGui::Begin("FrameBuffers");
-	constexpr ImVec2 size{ 100,100 };
 
 	unsigned textureID = FrameBuffers[5]->GetColorTexture(0)->GetTextureID();
 	ImGui::Image(reinterpret_cast<void*>(static_cast<intptr_t>(textureID)), size, ImVec2{ 0,1 }, ImVec2{ 1,0 });

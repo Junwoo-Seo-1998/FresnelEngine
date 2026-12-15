@@ -9,6 +9,7 @@ Author: Junwoo Seo, junwoo.seo, 0055213
 Creation date: Sep 05 2022
 End Header --------------------------------------------------------*/
 #include "CommonOverlay.h"
+#include "LayoutHelper.h"
 
 #include "imgui.h"
 #include "Core/AssetManager.h"
@@ -30,15 +31,18 @@ void CommonOverlay::OnDetach()
 
 void CommonOverlay::OnUpdate()
 {
+	WebLayout::SetupSceneControlWindow();
 	ImGui::Begin("Scene Control");
-	if(ImGui::Button("Scene1"))
+	if (ImGui::Button("Scene1"))
 	{
 		Application::Get().SetCurrentScene(std::make_shared<Scenario_1>(Application::Get()));
 	}
+	ImGui::SameLine();
 	if (ImGui::Button("Scene2"))
 	{
 		Application::Get().SetCurrentScene(std::make_shared<Scenario_2>(Application::Get()));
 	}
+	ImGui::SameLine();
 	if (ImGui::Button("Scene3"))
 	{
 		Application::Get().SetCurrentScene(std::make_shared<Scenario_3>(Application::Get()));

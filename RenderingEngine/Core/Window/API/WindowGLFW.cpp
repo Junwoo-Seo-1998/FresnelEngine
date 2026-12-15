@@ -46,6 +46,8 @@ bool WindowGLFW::Init()
 	emscripten_get_element_css_size("#canvas", &css_w, &css_h);
 	int init_w = css_w > 0 ? static_cast<int>(css_w) : 1280;
 	int init_h = css_h > 0 ? static_cast<int>(css_h) : 720;
+	m_WindowData.width = static_cast<unsigned int>(init_w);
+	m_WindowData.height = static_cast<unsigned int>(init_h);
 	m_Window = glfwCreateWindow(init_w, init_h, "FresnelEngine - Web Demo", nullptr, nullptr);
 #else
 	m_Window = glfwCreateWindow(800, 800, "CS300! - junwoo.seo", nullptr, nullptr);
